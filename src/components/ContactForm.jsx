@@ -1,10 +1,10 @@
-import { useState, useRef, useMemo } from 'react'
+import { useState, useRef, useMemo, useCallback } from 'react'
 import robotLogo from '../assets/chatbot/robot-mascot.png'
+import FollowUsPopup from './FollowUsPopup'
 
-// TODO: replace with the real production webhook URL from n8n workflow
-// 07-contact-form-router.json once it's activated and n8n has a public URL.
-// See automation/n8n-workflows/README.md — "Going live" section.
-const WEBHOOK_URL = 'https://YOUR-N8N-DOMAIN/webhook/openmind-contact-form'
+// Production webhook for n8n workflow 07 (contact form router), served by the
+// self-hosted n8n instance. See automation/n8n-workflows/README.md.
+const WEBHOOK_URL = 'https://automation.openmindhelpline.com/webhook/openmind-contact-form'
 
 const countryCodes = [
   { code: '+91', label: 'India (+91)' },
@@ -152,7 +152,10 @@ export default function ContactForm() {
   const [status, setStatus] = useState('idle') // idle | sending | success | error
   const [selected, setSelected] = useState([])
   const [notRobot, setNotRobot] = useState(false)
+  const [showFollow, setShowFollow] = useState(false)
   const mountedAt = useRef(Date.now())
+
+  const closeFollow = useCallback(() => setShowFollow(false), [])
 
   function toggleRequirement(value) {
     setSelected((prev) => (prev.includes(value) ? prev.filter((v) => v !== value) : [...prev, value]))
@@ -187,6 +190,7 @@ export default function ContactForm() {
       const result = await res.json()
       if (result.success) {
         setStatus('success')
+        setShowFollow(true)
         form.reset()
         setSelected([])
       } else {
@@ -199,9 +203,12 @@ export default function ContactForm() {
 
   if (status === 'success') {
     return (
-      <div className="mt-10 max-w-xl mx-auto p-6 rounded-2xl bg-emerald-50 border border-emerald-100 text-emerald-700 text-sm font-medium">
-        Thanks — we've got your message and will get back to you shortly.
-      </div>
+      <>
+        <div className="mt-10 max-w-xl mx-auto p-6 rounded-2xl bg-emerald-50 border border-emerald-100 text-emerald-700 text-sm font-medium">
+          Thanks — we've got your message and will get back to you shortly.
+        </div>
+        <FollowUsPopup open={showFollow} onClose={closeFollow} />
+      </>
     )
   }
 
