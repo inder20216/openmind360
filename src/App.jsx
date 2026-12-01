@@ -25,6 +25,7 @@ import ContactForm from './components/ContactForm'
 import TrustStats from './components/TrustStats'
 import AiServicesFlipCards from './components/AiServicesFlipCards'
 import { services } from './data/services'
+import { SOCIAL_LINKS } from './data/social'
 import { TESTIMONIALS } from './data/testimonials'
 import logo from './assets/Logo.png'
 import apolloLogo from './assets/apollo_logo-removebg-preview.png'
@@ -659,6 +660,7 @@ function CTASection() {
 }
 
 /* ─── FOOTER ─── */
+/* Social profiles are shared with the post-submit popup — see src/data/social.js. */
 function FooterSection() {
   return (
     <footer className="border-t border-slate-100 py-16 px-6 md:px-16 bg-white">
@@ -688,8 +690,6 @@ function FooterSection() {
               <Link to="/careers" className="block text-sm text-slate-400 hover:text-slate-700 transition-colors">Careers</Link>
               <Link to="/privacy-policy" className="block text-sm text-slate-400 hover:text-slate-700 transition-colors">Privacy Policy</Link>
               <Link to="/terms-conditions" className="block text-sm text-slate-400 hover:text-slate-700 transition-colors">Terms &amp; Conditions</Link>
-              <a href="https://www.facebook.com/openmindserviceslimited" target="_blank" rel="noopener noreferrer" className="block text-sm text-slate-400 hover:text-slate-700 transition-colors">Facebook</a>
-              <a href="https://www.linkedin.com/company/open-mind-services-limited" target="_blank" rel="noopener noreferrer" className="block text-sm text-slate-400 hover:text-slate-700 transition-colors">LinkedIn</a>
             </div>
           </div>
           <div>
@@ -701,6 +701,22 @@ function FooterSection() {
                 B3-943, 9th Floor, Spaze IT-Tech Park<br />
                 Sohna Road, Gurgaon
               </p>
+              <div className="flex items-center gap-2.5 pt-2">
+                {SOCIAL_LINKS.map(({ name, href, path }) => (
+                  <a
+                    key={name}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={name}
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-400 transition-all duration-300 hover:-translate-y-0.5 hover:border-ox hover:bg-ox hover:text-white hover:shadow-lg hover:shadow-ox/20"
+                  >
+                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+                      <path d={path} />
+                    </svg>
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>

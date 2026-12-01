@@ -1,5 +1,6 @@
-import { useState, useRef, useMemo } from 'react'
+import { useState, useRef, useMemo, useCallback } from 'react'
 import robotLogo from '../assets/chatbot/robot-mascot.png'
+import FollowUsPopup from './FollowUsPopup'
 
 // Production webhook for n8n workflow 07-contact-form-router.json — activated
 // and confirmed working 2026-10-29 (see automation/n8n-workflows/README.md).
@@ -147,7 +148,10 @@ export default function ContactForm() {
   const [status, setStatus] = useState('idle') // idle | sending | success | error
   const [selected, setSelected] = useState([])
   const [notRobot, setNotRobot] = useState(false)
+  const [showFollow, setShowFollow] = useState(false)
   const mountedAt = useRef(Date.now())
+
+  const closeFollow = useCallback(() => setShowFollow(false), [])
 
   function toggleRequirement(value) {
     setSelected((prev) => (prev.includes(value) ? prev.filter((v) => v !== value) : [...prev, value]))
@@ -182,6 +186,7 @@ export default function ContactForm() {
       const result = await res.json()
       if (result.success) {
         setStatus('success')
+        setShowFollow(true)
         form.reset()
         setSelected([])
       } else {
@@ -194,9 +199,12 @@ export default function ContactForm() {
 
   if (status === 'success') {
     return (
-      <div className="mt-10 max-w-xl mx-auto p-6 rounded-2xl bg-emerald-50 border border-emerald-100 text-emerald-700 text-sm font-medium">
-        Thanks — we've got your message and will get back to you shortly.
-      </div>
+      <>
+        <div className="mt-10 max-w-xl mx-auto p-6 rounded-2xl bg-emerald-50 border border-emerald-100 text-emerald-700 text-sm font-medium">
+          Thanks — we've got your message and will get back to you shortly.
+        </div>
+        <FollowUsPopup open={showFollow} onClose={closeFollow} />
+      </>
     )
   }
 
