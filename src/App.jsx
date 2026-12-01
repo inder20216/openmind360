@@ -10,13 +10,14 @@ import ExploreServicesPage from './pages/ExploreServicesPage'
 import ServiceDetailPage from './pages/ServiceDetailPage'
 import AboutPage from './pages/AboutPage'
 import AnalyticsServicePage from './pages/AnalyticsServicePage'
-import ChatbotServicePage from './pages/ChatbotServicePage'
 import OmnichannelServicePage from './pages/OmnichannelServicePage'
 import GenerativeAiIvrPage from './pages/GenerativeAiIvrPage'
+import ChatbotServicePage from './pages/ChatbotServicePage'
 import CustomCrmServicePage from './pages/CustomCrmServicePage'
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
 import TermsPage from './pages/TermsPage'
 import FAQPage from './pages/FAQPage'
+import HealthcareLandingPage from './pages/HealthcareLandingPage'
 import JsonLd from './components/JsonLd'
 import SeoHead from './components/SeoHead'
 import FadeInSection from './components/FadeInSection'
@@ -72,9 +73,9 @@ function HeroSection() {
             transition={{ duration: 0.8, delay: 0.3 }}
             className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.75rem] font-extrabold leading-[1.15] tracking-tight text-slate-900"
           >
-            <span>AI-Powered Customer Experience Solutions</span><br />
+            <span>Nearly Two Decades of Customer Experience.</span><br />
             <span className="sm:whitespace-nowrap bg-gradient-to-r from-ox via-purple-500 to-ob bg-clip-text text-transparent">
-              That Fits Your Business
+              Now Powered by AI.
             </span>
           </motion.h1>
 
@@ -95,9 +96,9 @@ function HeroSection() {
             transition={{ duration: 0.8, delay: 0.5 }}
             className="mt-4 text-base md:text-lg text-slate-500 max-w-xl leading-relaxed"
           >
-            Whether you're looking to outsource your entire customer support operation, streamline workflows with intelligent AI-driven automation, or{' '}
-            <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-ox to-ob">build a tailored hybrid model that blends both</span>,
-            {' '}Open Mind has the expertise, technology, and people to help you deliver seamless, exceptional customer experiences at every stage of the journey.
+            From fully managed customer support to AI powered voice and chat automation, Open Mind helps businesses choose the model that works for them:{' '}
+            <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-ox to-ob">human, AI, or a combination of both</span>.
+            {' '}Backed by nearly two decades of customer service experience, we bring together trained people, proven processes and intelligent technology to deliver better customer experiences at scale.
           </motion.p>
 
           <motion.div
@@ -494,7 +495,7 @@ function TestimonialSection() {
           <div className="text-center">
             <span className="text-xs font-semibold tracking-[0.2em] uppercase text-ox">Testimonial</span>
             <h2 className="mt-4 text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900">
-              What Our Clients Say
+              Trusted Partnerships. Measurable Outcomes.
             </h2>
           </div>
         </FadeInSection>
@@ -594,10 +595,10 @@ function CTASection() {
         <div className="text-center">
           <FadeInSection delay={0.1}>
             <h2 className="mt-4 text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900">
-              Ready to Transform Your Customer Experience?
+              Let's Find the Right Customer Support Model for Your Business
             </h2>
             <p className="mt-6 text-base md:text-lg text-slate-400 max-w-xl mx-auto leading-relaxed">
-              Schedule a live demo with our team and see how Open Mind can help you scale support without compromising quality.
+              Whether you need a managed contact centre, AI automation, or a hybrid of both, talk to our team. We will understand your current customer support process and show you where people, AI and automation can deliver better results.
             </p>
           </FadeInSection>
           <FadeInSection delay={0.2}>
@@ -687,6 +688,8 @@ function FooterSection() {
               <Link to="/about" className="block text-sm text-slate-400 hover:text-slate-700 transition-colors">About Us</Link>
               <Link to="/case-studies" className="block text-sm text-slate-400 hover:text-slate-700 transition-colors">Case Studies</Link>
               <Link to="/careers" className="block text-sm text-slate-400 hover:text-slate-700 transition-colors">Careers</Link>
+              <Link to="/privacy-policy" className="block text-sm text-slate-400 hover:text-slate-700 transition-colors">Privacy Policy</Link>
+              <Link to="/terms-conditions" className="block text-sm text-slate-400 hover:text-slate-700 transition-colors">Terms &amp; Conditions</Link>
             </div>
           </div>
           <div>
@@ -717,12 +720,8 @@ function FooterSection() {
             </div>
           </div>
         </div>
-        <div className="mt-12 pt-8 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-300">
+        <div className="mt-12 pt-8 border-t border-slate-100 text-xs text-slate-300 text-center md:text-left">
           <p>&copy; 2026 Open Mind Services Limited. All rights reserved.</p>
-          <div className="flex gap-6">
-            <Link to="/privacy-policy" className="hover:text-slate-500 transition-colors">Privacy Policy</Link>
-            <Link to="/terms-conditions" className="hover:text-slate-500 transition-colors">Terms &amp; Conditions</Link>
-          </div>
         </div>
       </div>
     </footer>
@@ -821,6 +820,7 @@ export default function App() {
         <Route path="/privacy-policy" element={<Layout><PrivacyPolicyPage /></Layout>} />
         <Route path="/terms-conditions" element={<Layout><TermsPage /></Layout>} />
         <Route path="/faq" element={<Layout><FAQPage /></Layout>} />
+        <Route path="/healthcare/:variant" element={<HealthcareLandingPage />} />
         <Route path="*" element={<Layout><PlaceholderPage eyebrow="404" title="Page Not Found" /></Layout>} />
       </Routes>
     </>
